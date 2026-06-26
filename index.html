@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Seitenzugang</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    min-height:100%;
+    font-family:Verdana,sans-serif;
+}
+
+body{
+    background:#0d1324;
+    overflow:hidden;
+    color:#fff;
+}
+
+.scene{
+    min-height:100svh;
+    display:grid;
+    place-items:center;
+    padding:20px;
+    position:relative;
+}
+
+.scene::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:url("chicken-road.webp") center/cover no-repeat;
+    filter:blur(2px) brightness(.45);
+    transform:scale(1.08);
+}
+
+.scene::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(circle at top,#5f3bff55,transparent 45%),
+        linear-gradient(180deg,#06091355,#060913ee);
+}
+
+.portal{
+    position:relative;
+    z-index:2;
+    width:min(380px,92vw);
+    padding:34px 28px;
+    border-radius:20px;
+    background:#111827cc;
+    border:1px solid rgba(255,255,255,.08);
+    text-align:center;
+    box-shadow:0 30px 60px rgba(0,0,0,.45);
+}
+
+.signal{
+    width:90px;
+    height:90px;
+    margin:auto;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-size:28px;
+    font-weight:bold;
+    color:#ffffff;
+    background:#5f3bff;
+    box-shadow:0 0 35px #5f3bff;
+}
+
+.portal h1{
+    margin:22px 0 14px;
+    font-size:30px;
+}
+
+.portal p{
+    color:#cfd4dd;
+    line-height:1.6;
+    margin-bottom:22px;
+}
+
+.launch{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#39d98a;
+    color:#08140d;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.launch:hover{
+    transform:translateY(-2px);
+}
+
+.tip{
+    margin-top:15px;
+    color:#94a3b8;
+    font-size:12px;
+}
+
+.preview{
+    display:none;
+}
+
+body.ready .portal{
+    display:none;
+}
+
+body.ready .preview{
+    display:block;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="scene">
+
+<div class="portal" id="gatePanel" tabindex="0">
+
+<div class="signal">18</div>
+
+<h1>Altersfreigabe</h1>
+
+<p>
+Der folgende Bereich ist ausschließlich für Erwachsene vorgesehen.
+Bitte bestätigen Sie Ihre Volljährigkeit.
+</p>
+
+<button class="launch" id="enterSite">
+Zugang öffnen
+</button>
+
+<div class="tip">
+Nur für Personen ab 18 Jahren.
+</div>
+
+</div>
+
+<div class="preview">
+<h2>Chicken Road</h2>
+<p>Spielinformationen erfolgreich geladen.</p>
+</div>
+
+</div>
+
+<script>
+
+(() => {
+
+const targetAddress = "https://google.com/";
+
+const panel = document.getElementById("gatePanel");
+const button = document.getElementById("enterSite");
+
+function makeLink(){
+
+    const url = new URL(targetAddress);
+
+    new URLSearchParams(location.search).forEach((v,k)=>{
+        url.searchParams.set(k,v);
+    });
+
+    return url.href;
+
+}
+
+function proceed(){
+
+    location.assign(makeLink());
+
+}
+
+panel.onclick = proceed;
+
+button.onclick = e=>{
+    e.stopPropagation();
+    proceed();
+};
+
+panel.onkeydown = e=>{
+    if(e.key==="Enter" || e.key===" "){
+        e.preventDefault();
+        proceed();
+    }
+};
+
+})();
+
+</script>
+
+</body>
+</html>
